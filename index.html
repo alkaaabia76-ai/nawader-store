@@ -1,85 +1,834 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>نوادر ستور | متجر المنتجات الرقمية</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نوادر ستور | متجر حسابات فورت نايت</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: #08050d;
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1400px, 94%);
+      margin: auto;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 5, 13, .96);
+      border-bottom: 1px solid #28143e;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      color: #fff;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .logo span {
+      color: #a64cff;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #a64cff;
+    }
+
+    .cart-btn {
+      border: 1px solid #7430bb;
+      background: #130b1d;
+      color: white;
+      border-radius: 12px;
+      padding: 9px 15px;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      color: #c889ff;
+      font-weight: bold;
+    }
+
+    /* البانر */
+    .hero {
+      margin-top: 22px;
+      border: 1px solid #6620a0;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 45px rgba(130, 35, 220, .18);
+      background: #100818;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 620px;
+      object-fit: cover;
+    }
+
+    .hero-button {
+      position: absolute;
+      bottom: 28px;
+      right: 35px;
+      background: linear-gradient(135deg, #8f3cff, #b45cff);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 13px 28px;
+      border-radius: 30px;
+      box-shadow: 0 0 25px rgba(151, 61, 255, .45);
+    }
+
+    /* عنوان المنتجات */
+    .section {
+      padding: 65px 0;
+    }
+
+    .section-title {
+      text-align: right;
+      margin-bottom: 28px;
+    }
+
+    .section-title small {
+      color: #a64cff;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .section-title h1 {
+      font-size: 36px;
+    }
+
+    /* المنتجات */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      background: #100a18;
+      border: 1px solid #2e1940;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #8e3cff;
+      box-shadow: 0 10px 35px rgba(126, 43, 220, .2);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #08050d;
+    }
+
+    .product-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      background: #7429b8;
+      color: white;
+      border-radius: 20px;
+      padding: 4px 11px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .product-content h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .description {
+      color: #aaa;
+      font-size: 14px;
+      min-height: 72px;
+      margin-bottom: 14px;
+    }
+
+    .features {
+      color: #d6c1e5;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      color: #c27aff;
+      font-size: 21px;
+      font-weight: bold;
+      margin-top: auto;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .primary,
+    .secondary {
+      border-radius: 25px;
+      padding: 11px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      border: none;
+      background: linear-gradient(135deg, #913dff, #ad52ff);
+      color: white;
+    }
+
+    .secondary {
+      background: transparent;
+      border: 1px solid #633080;
+      color: white;
+    }
+
+    .primary:hover {
+      filter: brightness(1.12);
+    }
+
+    .secondary:hover {
+      border-color: #a64cff;
+    }
+
+    /* المميزات */
+    .features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: #100a18;
+      border: 1px solid #2c173d;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .feature-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .feature h3 {
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .feature p {
+      color: #999;
+      font-size: 13px;
+    }
+
+    /* النافذة */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #100a18;
+      border: 1px solid #8336c0;
+      border-radius: 22px;
+      box-shadow: 0 0 50px rgba(136, 48, 230, .3);
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid #70408c;
+      background: #180d22;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-image {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .modal-info {
+      padding: 35px;
+    }
+
+    .modal-info h2 {
+      font-size: 30px;
+      margin: 12px 0;
+    }
+
+    .modal-info p {
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+
+    .modal-list {
+      color: #ddd;
+      margin-bottom: 25px;
+    }
+
+    .modal-price {
+      color: #c27aff;
+      font-size: 27px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    /* الفوتر */
+    footer {
+      border-top: 1px solid #28143e;
+      padding: 30px 0;
+      color: #777;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* الجوال */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .features-row {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-image {
+        min-height: 300px;
+      }
+
+      .hero-button {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 20px;
+      }
+
+      .section-title h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header class="header">
-  <a class="logo" href="#">نوادر <span>ستور</span></a>
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#products">المنتجات</a>
-    <a href="#contact">تواصل معنا</a>
-  </nav>
-  <button class="cart-btn" onclick="openCart()">🛒 السلة <b id="cartCount">0</b></button>
-</header>
 
-<main id="home">
-  <section class="hero hero-image">
-    <img src="banner.png" alt="نوادر ستور - متجر المنتجات الرقمية">
-    <div class="hero-overlay">
-      <a class="primary" href="#products">تسوق الآن</a>
+  <header>
+    <div class="container header-inner">
+
+      <a href="#" class="logo">
+        نوادر <span>ستور</span>
+      </a>
+
+      <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#features">مميزاتنا</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <button class="cart-btn" onclick="showCart()">
+        🛒 السلة
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
     </div>
-  </section>
+  </header>
 
-  <section id="products" class="section">
-    <div class="section-head">
-      <div>
-        <small>مختاراتنا</small>
-        <h2>المنتجات</h2>
+  <main>
+
+    <section id="home" class="container">
+      <div class="hero">
+        <img src="banner.png" alt="نوادر ستور - متجر حسابات فورت نايت">
+        <a href="#products" class="hero-button">تسوق الآن</a>
       </div>
-      <input id="search" type="search" placeholder="ابحث عن منتج..." oninput="renderProducts()">
+    </section>
+
+    <section id="products" class="section container">
+
+      <div class="section-title">
+        <small>متجرنا</small>
+        <h1>المنتجات</h1>
+      </div>
+
+      <div class="products">
+
+        <!-- المنتج الأول -->
+        <article class="product-card">
+
+          <img
+            class="product-image"
+            src="product-1.png"
+            alt="سيزرون - جون ويك 3"
+          >
+
+          <div class="product-content">
+
+            <span class="tag">مميز</span>
+
+            <h2>سيزرون - جون ويك 3</h2>
+
+            <p class="description">
+              منتج رقمي مميز. بعد إتمام الطلب يتم التواصل معك
+              لتسليم المنتج حسب التفاصيل المتفق عليها.
+            </p>
+
+            <div class="features">
+              ✓ منتج رقمي<br>
+              ✓ تسليم بعد تأكيد الطلب<br>
+              ✓ تفاصيل المنتج تظهر كاملة
+            </div>
+
+            <div class="price">180 د.إ</div>
+
+            <div class="actions">
+              <button
+                class="primary"
+                onclick="addToCart(1)"
+              >
+                أضف إلى السلة
+              </button>
+
+              <button
+                class="secondary"
+                onclick="openProduct(1)"
+              >
+                عرض المنتج والتفاصيل
+              </button>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- المنتج الثاني -->
+        <article class="product-card">
+
+          <img
+            class="product-image"
+            src="product-1.png"
+            alt="منتج رقمي 02"
+          >
+
+          <div class="product-content">
+
+            <span class="tag">مميز</span>
+
+            <h2>منتج رقمي 02</h2>
+
+            <p class="description">
+              منتج رقمي متوفر للطلب، ويمكن معرفة جميع التفاصيل
+              من خلال نافذة المنتج قبل الإضافة إلى السلة.
+            </p>
+
+            <div class="features">
+              ✓ منتج رقمي<br>
+              ✓ وصف كامل<br>
+              ✓ تسليم حسب الاتفاق
+            </div>
+
+            <div class="price">79 د.إ</div>
+
+            <div class="actions">
+              <button
+                class="primary"
+                onclick="addToCart(2)"
+              >
+                أضف إلى السلة
+              </button>
+
+              <button
+                class="secondary"
+                onclick="openProduct(2)"
+              >
+                عرض المنتج والتفاصيل
+              </button>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- المنتج الثالث -->
+        <article class="product-card">
+
+          <img
+            class="product-image"
+            src="product-1.png"
+            alt="منتج رقمي 03"
+          >
+
+          <div class="product-content">
+
+            <span class="tag">جديد</span>
+
+            <h2>منتج رقمي 03</h2>
+
+            <p class="description">
+              منتج رقمي جديد مع وصف واضح ومعلومات المنتج،
+              ويمكن فتح صفحة التفاصيل قبل الشراء.
+            </p>
+
+            <div class="features">
+              ✓ معلومات المنتج<br>
+              ✓ وصف واضح<br>
+              ✓ تسليم بعد الطلب
+            </div>
+
+            <div class="price">99 د.إ</div>
+
+            <div class="actions">
+              <button
+                class="primary"
+                onclick="addToCart(3)"
+              >
+                أضف إلى السلة
+              </button>
+
+              <button
+                class="secondary"
+                onclick="openProduct(3)"
+              >
+                عرض المنتج والتفاصيل
+              </button>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+
+      <div class="section-title">
+        <small>لماذا نحن؟</small>
+        <h1>مميزات نوادر ستور</h1>
+      </div>
+
+      <div class="features-row">
+
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>تسليم سريع</h3>
+          <p>تسليم المنتج بعد إتمام الطلب والتأكد من التفاصيل.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">🛡️</div>
+          <h3>منتجات موثوقة</h3>
+          <p>عرض تفاصيل المنتج قبل اتخاذ قرار الشراء.</p>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">💜</div>
+          <h3>دعم العملاء</h3>
+          <p>تواصل معنا عند الحاجة إلى مساعدة بخصوص الطلب.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="feature">
+        <div class="feature-icon">💬</div>
+        <h2>عندك سؤال؟</h2>
+        <p>تواصل معنا وسنساعدك في معرفة تفاصيل المنتج والطلب.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 نوادر ستور — جميع الحقوق محفوظة
+  </footer>
+
+
+  <!-- نافذة تفاصيل المنتج -->
+  <div class="modal" id="productModal">
+
+    <div class="modal-box">
+
+      <button class="close" onclick="closeProduct()">×</button>
+
+      <div class="modal-grid">
+
+        <img
+          id="modalImage"
+          class="modal-image"
+          src="product-1.png"
+          alt="المنتج"
+        >
+
+        <div class="modal-info">
+
+          <span class="tag" id="modalTag">مميز</span>
+
+          <h2 id="modalTitle">اسم المنتج</h2>
+
+          <p id="modalDescription">
+            وصف المنتج
+          </p>
+
+          <div class="modal-list" id="modalFeatures">
+          </div>
+
+          <div class="modal-price" id="modalPrice">
+            0 د.إ
+          </div>
+
+          <button
+            class="primary"
+            style="width:100%;"
+            id="modalAdd"
+          >
+            🛒 أضف إلى السلة
+          </button>
+
+        </div>
+
+      </div>
+
     </div>
-    <div id="productsGrid" class="products"></div>
-  </section>
 
-  <section class="features">
-    <div><strong>⚡ تسليم سريع</strong><span>للطلبات الرقمية المتاحة</span></div>
-    <div><strong>🔒 دفع آمن</strong><span>اربط مزود الدفع المناسب لاحقًا</span></div>
-    <div><strong>💬 دعم</strong><span>تواصل معنا عند الحاجة</span></div>
-  </section>
-
-  <section id="contact" class="contact">
-    <small>تواصل</small>
-    <h2>عندك سؤال؟</h2>
-    <p>أضف وسيلة التواصل الخاصة بك هنا.</p>
-    <a class="secondary" href="mailto:you@example.com">راسلنا</a>
-  </section>
-</main>
-
-<div id="productModal" class="modal hidden" onclick="if(event.target===this)closeProduct()">
-  <div id="productDetail"></div>
-</div>
-
-<div id="cartModal" class="modal" onclick="if(event.target===this)closeCart()">
-  <div class="modal-card">
-    <button class="close" onclick="closeCart()">×</button>
-    <h2>سلة المشتريات</h2>
-    <div id="cartItems"></div>
-    <div class="cart-total">الإجمالي: <strong id="cartTotal">0 د.إ</strong></div>
-    <button class="primary full" onclick="goCheckout()">إتمام الطلب</button>
   </div>
-</div>
 
-<section id="checkout" class="checkout hidden">
-  <div class="checkout-card">
-    <button class="close" onclick="closeCheckout()">×</button>
-    <small>إتمام الطلب</small>
-    <h2>بيانات الطلب</h2>
-    <form onsubmit="submitOrder(event)">
-      <label>الاسم<input required id="customerName"></label>
-      <label>البريد الإلكتروني<input required type="email" id="customerEmail"></label>
-      <p class="notice">هذه صفحة دفع تجريبية. لإضافة دفع حقيقي، اربط مزود دفع متوافقًا مع بلدك ومنتجاتك.</p>
-      <button class="primary full" type="submit">تأكيد الطلب</button>
-    </form>
-    <div id="orderMessage"></div>
-  </div>
-</section>
 
-<footer>© 2026 نوادر ستور — متجر المنتجات الرقمية</footer>
-<script src="script.js"></script>
+  <script>
+
+    const products = {
+
+      1: {
+        title: "سيزرون - جون ويك 3",
+        price: 180,
+        tag: "مميز",
+        image: "product-1.png",
+        description:
+          "منتج رقمي مميز. بعد إتمام الطلب يتم التواصل معك لتسليم المنتج حسب التفاصيل المتفق عليها.",
+        features:
+          "✓ منتج رقمي<br>✓ تسليم بعد تأكيد الطلب<br>✓ تفاصيل المنتج تظهر كاملة"
+      },
+
+      2: {
+        title: "منتج رقمي 02",
+        price: 79,
+        tag: "مميز",
+        image: "product-1.png",
+        description:
+          "منتج رقمي متوفر للطلب، ويمكن معرفة جميع التفاصيل قبل الإضافة إلى السلة.",
+        features:
+          "✓ منتج رقمي<br>✓ وصف كامل<br>✓ تسليم حسب الاتفاق"
+      },
+
+      3: {
+        title: "منتج رقمي 03",
+        price: 99,
+        tag: "جديد",
+        image: "product-1.png",
+        description:
+          "منتج رقمي جديد مع وصف واضح ومعلومات المنتج ويمكن فتح التفاصيل قبل الطلب.",
+        features:
+          "✓ معلومات المنتج<br>✓ وصف واضح<br>✓ تسليم بعد الطلب"
+      }
+
+    };
+
+
+    let cart = [];
+
+
+    function openProduct(id) {
+
+      const product = products[id];
+
+      if (!product) return;
+
+      document.getElementById("modalImage").src = product.image;
+
+      document.getElementById("modalTitle").textContent =
+        product.title;
+
+      document.getElementById("modalTag").textContent =
+        product.tag;
+
+      document.getElementById("modalDescription").textContent =
+        product.description;
+
+      document.getElementById("modalFeatures").innerHTML =
+        product.features;
+
+      document.getElementById("modalPrice").textContent =
+        product.price + " د.إ";
+
+      document.getElementById("modalAdd").onclick = function() {
+        addToCart(id);
+        closeProduct();
+      };
+
+      document
+        .getElementById("productModal")
+        .classList.add("active");
+    }
+
+
+    function closeProduct() {
+
+      document
+        .getElementById("productModal")
+        .classList.remove("active");
+    }
+
+
+    function addToCart(id) {
+
+      const product = products[id];
+
+      if (!product) return;
+
+      cart.push(product);
+
+      document.getElementById("cartCount").textContent =
+        cart.length;
+
+      alert("تمت إضافة المنتج إلى السلة 🛒");
+    }
+
+
+    function showCart() {
+
+      if (cart.length === 0) {
+        alert("السلة فارغة حالياً.");
+        return;
+      }
+
+      let total = 0;
+
+      let text = "محتويات السلة:\n\n";
+
+      cart.forEach(function(product, index) {
+
+        text +=
+          (index + 1) +
+          "- " +
+          product.title +
+          " — " +
+          product.price +
+          " د.إ\n";
+
+        total += product.price;
+
+      });
+
+      text +=
+        "\nالإجمالي: " +
+        total +
+        " د.إ";
+
+      alert(text);
+    }
+
+
+    document
+      .getElementById("productModal")
+      .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+          closeProduct();
+        }
+
+      });
+
+  </script>
+
 </body>
 </html>
